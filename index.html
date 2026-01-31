@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a73e8">
+    <meta name="description" content="Carte des stations de bus Dinamo">
+    <title>Dinamo Bus</title>
+
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+    <link rel="apple-touch-icon" href="icons/icon.svg">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin="">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Carte -->
+    <div id="map"></div>
+
+    <!-- Bouton GPS -->
+    <button id="gps-btn" class="control-btn" aria-label="Recentrer sur ma position">
+        <svg viewBox="0 0 24 24" width="24" height="24">
+            <path fill="currentColor" d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm8.94 3A8.994 8.994 0 0 0 13 3.06V1h-2v2.06A8.994 8.994 0 0 0 3.06 11H1v2h2.06A8.994 8.994 0 0 0 11 20.94V23h2v-2.06A8.994 8.994 0 0 0 20.94 13H23v-2h-2.06zM12 19c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/>
+        </svg>
+    </button>
+
+    <!-- Indicateur de chargement -->
+    <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <p>Chargement des données...</p>
+    </div>
+
+    <!-- Drawer pour les horaires -->
+    <div id="drawer" class="drawer">
+        <div class="drawer-handle" id="drawer-handle">
+            <div class="drawer-handle-bar"></div>
+        </div>
+        <div class="drawer-content">
+            <div class="drawer-header">
+                <h2 id="station-name">Nom de la station</h2>
+                <button id="close-drawer" class="close-btn" aria-label="Fermer">
+                    <svg viewBox="0 0 24 24" width="24" height="24">
+                        <path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="drawer-body" id="drawer-body">
+                <div class="schedule-list" id="schedule-list">
+                    <!-- Les horaires seront ajoutés ici -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay pour le drawer -->
+    <div id="drawer-overlay" class="drawer-overlay"></div>
+
+    <!-- Légende des lignes -->
+    <div id="legend" class="legend">
+        <button id="legend-toggle" class="legend-toggle">
+            <svg viewBox="0 0 24 24" width="20" height="20">
+                <path fill="currentColor" d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/>
+            </svg>
+        </button>
+        <div id="legend-content" class="legend-content hidden">
+            <h3>Lignes de bus</h3>
+            <div id="legend-lines"></div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+            crossorigin=""></script>
+
+    <!-- App JS -->
+    <script src="app.js"></script>
+</body>
+</html>

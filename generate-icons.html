@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Générateur d'icônes PWA</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h1 { color: #333; }
+        .icons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .icon-item {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        canvas {
+            display: block;
+            margin: 10px auto;
+            border-radius: 20%;
+        }
+        a {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 8px 16px;
+            background: #1a73e8;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+        a:hover { background: #1557b0; }
+        .instructions {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Générateur d'icônes Dinamo Bus</h1>
+    <div class="instructions">
+        <p><strong>Instructions :</strong> Cliquez sur "Télécharger" pour chaque icône et placez-les dans le dossier <code>icons/</code></p>
+    </div>
+    <div class="icons" id="icons"></div>
+
+    <script>
+        const sizes = [72, 96, 128, 144, 152, 192, 384, 512];
+        const container = document.getElementById('icons');
+
+        function drawIcon(canvas, size) {
+            const ctx = canvas.getContext('2d');
+            const s = size;
+
+            // Fond bleu avec coins arrondis
+            ctx.fillStyle = '#1a73e8';
+            roundRect(ctx, 0, 0, s, s, s * 0.195);
+            ctx.fill();
+
+            // Bus body
+            ctx.fillStyle = 'white';
+            const busX = s * 0.273;
+            const busY = s * 0.312;
+            const busW = s * 0.453;
+            const busH = s * 0.390;
+            roundRect(ctx, busX, busY, busW, busH, s * 0.039);
+            ctx.fill();
+
+            // Windows
+            ctx.fillStyle = '#1a73e8';
+            const winW = s * 0.156;
+            const winH = s * 0.117;
+            roundRect(ctx, s * 0.312, s * 0.351, winW, winH, s * 0.015);
+            ctx.fill();
+            roundRect(ctx, s * 0.531, s * 0.351, winW, winH, s * 0.015);
+            ctx.fill();
+
+            // Wheels
+            ctx.fillStyle = 'white';
+            ctx.beginPath();
+            ctx.arc(s * 0.371, s * 0.644, s * 0.048, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(s * 0.629, s * 0.644, s * 0.048, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Door
+            ctx.fillStyle = 'white';
+            roundRect(ctx, s * 0.449, s * 0.546, s * 0.101, s * 0.078, s * 0.009);
+            ctx.fill();
+
+            // Location pin
+            ctx.fillStyle = '#ea4335';
+            ctx.beginPath();
+            ctx.arc(s * 0.761, s * 0.253, s * 0.117, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = 'white';
+            ctx.beginPath();
+            ctx.arc(s * 0.761, s * 0.224, s * 0.039, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        function roundRect(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.lineTo(x + w - r, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+            ctx.lineTo(x + w, y + h - r);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+            ctx.lineTo(x + r, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+            ctx.lineTo(x, y + r);
+            ctx.quadraticCurveTo(x, y, x + r, y);
+            ctx.closePath();
+        }
+
+        sizes.forEach(size => {
+            const div = document.createElement('div');
+            div.className = 'icon-item';
+
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            drawIcon(canvas, size);
+
+            const label = document.createElement('p');
+            label.textContent = `${size}x${size}`;
+
+            const link = document.createElement('a');
+            link.textContent = 'Télécharger';
+            link.download = `icon-${size}.png`;
+            link.href = canvas.toDataURL('image/png');
+
+            div.appendChild(canvas);
+            div.appendChild(label);
+            div.appendChild(link);
+            container.appendChild(div);
+        });
+    </script>
+</body>
+</html>
